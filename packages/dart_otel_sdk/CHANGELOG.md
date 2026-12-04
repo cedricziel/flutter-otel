@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6](https://github.com/cedricziel/flutter-otel/compare/dart_otel_sdk-v0.1.5...dart_otel_sdk-v0.1.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **sdk:** report export failures without dart:io so web builds work ([#57](https://github.com/cedricziel/flutter-otel/issues/57)) ([5f5a72b](https://github.com/cedricziel/flutter-otel/commit/5f5a72b063fa28cfba9bfea2c15baf9b9d8d371d))
+
 ## [0.1.5](https://github.com/cedricziel/flutter-otel/compare/dart_otel_sdk-v0.1.4...dart_otel_sdk-v0.1.5) (2026-10-25)
 
 
