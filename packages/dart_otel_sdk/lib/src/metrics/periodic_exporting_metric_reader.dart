@@ -1,14 +1,14 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:dart_otel_api/dart_otel_api.dart';
 
+import '../diagnostics.dart';
 import 'metric_reader.dart';
 
 /// A [MetricReader] that collects and exports on a fixed [interval].
 ///
 /// Metrics are cumulative, so a skipped or failed export loses nothing: the
-/// next one carries the full totals. Failures are reported to [stderr] and
+/// next one carries the full totals. Failures are reported via a diagnostic print and
 /// never propagate into application code.
 class PeriodicExportingMetricReader implements MetricReader {
   PeriodicExportingMetricReader(
@@ -64,10 +64,10 @@ class PeriodicExportingMetricReader implements MetricReader {
       if (metrics.isEmpty) return;
       final result = await exporter.export(metrics, resource);
       if (!result.success) {
-        stderr.writeln('flutter_otel: metric export failed: ${result.error}');
+        reportDiagnostic('flutter_otel: metric export failed: ${result.error}');
       }
     } catch (e, stackTrace) {
-      stderr.writeln('flutter_otel: metric export threw: $e\n$stackTrace');
+      reportDiagnostic('flutter_otel: metric export threw: $e\n$stackTrace');
     }
   }
 

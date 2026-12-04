@@ -1,16 +1,17 @@
 import 'dart:async';
 import 'dart:collection';
-import 'dart:io';
 
 import 'package:dart_otel_api/dart_otel_api.dart';
 import 'package:meta/meta.dart';
+
+import 'diagnostics.dart';
 
 /// A [LogRecordProcessor] that buffers records and exports them in batches,
 /// either when [maxExportBatchSize] is reached or every [scheduledDelay] on
 /// a periodic timer — whichever comes first. Buffered records beyond
 /// [maxQueueSize] are dropped (oldest first) to bound memory use.
 ///
-/// Export failures are swallowed and reported to [stderr]; they never
+/// Export failures are swallowed and reported via a diagnostic print; they never
 /// propagate into application code.
 class BatchLogRecordProcessor implements LogRecordProcessor {
   BatchLogRecordProcessor(
@@ -92,12 +93,13 @@ class BatchLogRecordProcessor implements LogRecordProcessor {
       try {
         final result = await exporter.export(batch, resource);
         if (!result.success) {
-          stderr.writeln(
+          reportDiagnostic(
             'flutter_otel: batch log export failed: ${result.error}',
           );
         }
       } catch (e, stackTrace) {
-        stderr.writeln('flutter_otel: batch log export threw: $e\n$stackTrace');
+        reportDiagnostic(
+            'flutter_otel: batch log export threw: $e\n$stackTrace');
       }
     }
   }

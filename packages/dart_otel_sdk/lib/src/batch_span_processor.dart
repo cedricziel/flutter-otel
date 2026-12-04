@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:collection';
-import 'dart:io';
 
 import 'package:dart_otel_api/dart_otel_api.dart';
 import 'package:meta/meta.dart';
+
+import 'diagnostics.dart';
 
 /// A [SpanProcessor] that buffers finished spans and exports them in
 /// batches, either when [maxExportBatchSize] is reached or every
@@ -11,7 +12,7 @@ import 'package:meta/meta.dart';
 /// spans beyond [maxQueueSize] are dropped (oldest first) to bound memory
 /// use.
 ///
-/// Export failures are swallowed and reported to [stderr]; they never
+/// Export failures are swallowed and reported via a diagnostic print; they never
 /// propagate into application code.
 class BatchSpanProcessor implements SpanProcessor {
   BatchSpanProcessor(
@@ -93,12 +94,12 @@ class BatchSpanProcessor implements SpanProcessor {
       try {
         final result = await exporter.export(batch, resource);
         if (!result.success) {
-          stderr.writeln(
+          reportDiagnostic(
             'flutter_otel: batch span export failed: ${result.error}',
           );
         }
       } catch (e, stackTrace) {
-        stderr.writeln(
+        reportDiagnostic(
           'flutter_otel: batch span export threw: $e\n$stackTrace',
         );
       }

@@ -1,7 +1,8 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:dart_otel_api/dart_otel_api.dart';
+
+import 'diagnostics.dart';
 
 /// A [LogRecordProcessor] that exports every record immediately, one at a
 /// time. Intended for development and tests, where seeing a log show up
@@ -27,10 +28,10 @@ class SimpleLogRecordProcessor implements LogRecordProcessor {
     try {
       final result = await exporter.export(records, resource);
       if (!result.success) {
-        stderr.writeln('flutter_otel: log export failed: ${result.error}');
+        reportDiagnostic('flutter_otel: log export failed: ${result.error}');
       }
     } catch (e, stackTrace) {
-      stderr.writeln('flutter_otel: log export threw: $e\n$stackTrace');
+      reportDiagnostic('flutter_otel: log export threw: $e\n$stackTrace');
     }
   }
 
