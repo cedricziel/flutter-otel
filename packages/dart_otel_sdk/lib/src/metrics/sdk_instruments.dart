@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:dart_otel_api/dart_otel_api.dart';
 
+import '../diagnostics.dart';
 import '../redactor.dart';
 import 'attributed_points.dart';
 
@@ -266,7 +265,7 @@ class SdkObservableGauge extends SdkInstrument
     try {
       _callback(this);
     } catch (e, stackTrace) {
-      stderr.writeln(
+      reportDiagnostic(
         'flutter_otel: observable gauge "$name" callback threw: $e\n'
         '$stackTrace',
       );

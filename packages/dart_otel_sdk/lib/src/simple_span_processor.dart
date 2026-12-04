@@ -1,7 +1,8 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:dart_otel_api/dart_otel_api.dart';
+
+import 'diagnostics.dart';
 
 /// A [SpanProcessor] that exports every finished span immediately, one at a
 /// time. Intended for development and tests, where seeing a span show up
@@ -27,10 +28,10 @@ class SimpleSpanProcessor implements SpanProcessor {
     try {
       final result = await exporter.export(spans, resource);
       if (!result.success) {
-        stderr.writeln('flutter_otel: span export failed: ${result.error}');
+        reportDiagnostic('flutter_otel: span export failed: ${result.error}');
       }
     } catch (e, stackTrace) {
-      stderr.writeln('flutter_otel: span export threw: $e\n$stackTrace');
+      reportDiagnostic('flutter_otel: span export threw: $e\n$stackTrace');
     }
   }
 
