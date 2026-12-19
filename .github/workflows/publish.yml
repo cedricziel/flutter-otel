@@ -32,6 +32,6 @@ jobs:
     needs: plan
     permissions:
       id-token: write
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@f7deb03562d3d8b508fcbcd7a2512b92c5c52a96 # main
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@a4168bfaf31bd7dc227349213c58f99ada5ef609 # main
     with:
       working-directory: ${{ needs.plan.outputs.working-directory }}
